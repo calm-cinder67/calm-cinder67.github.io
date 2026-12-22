@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17c起草网登录_17c起草网登录入口_17c起草网官方登录指南</title>
+<meta name="description" content="17c起草网登录官方页面，提供17c起草网登录入口、账号安全指引、文档起草协作说明与常见登录问题解答，助力高效在线起草。">
+<meta name="keywords" content="17c起草网登录,17c起草网登录入口,17c起草网官方登录指南">
+<meta name="theme-color" content="#16324a">
+<style>
+:root{
+  --brand:#16324a;
+  --brand-2:#1f5f7a;
+  --accent:#e08b3c;
+  --accent-2:#f2b56b;
+  --ink:#1b2a35;
+  --ink-2:#43596a;
+  --line:#d8e2ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --ok:#1d7a5f;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(22,50,74,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-2);color:#1b2a35}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* 顶部条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#eaf2f8;font-size:.82rem;
+}
+.topbar .wrap{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:.45rem 0;flex-wrap:wrap}
+.topbar strong{color:var(--accent-2)}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:1.4rem;height:1.4rem;border-radius:8px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;position:relative
+}
+.logo .dot::after{content:"";position:absolute;inset:5px;border:2px solid #fff;border-radius:4px;opacity:.85}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.15rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+nav.main a:hover{background:#e8f1f7;color:var(--brand);text-decoration:none}
+nav.main a[aria-current="true"]{color:var(--brand);background:#e3eef6}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .8rem;font-size:.9rem;font-weight:700;cursor:pointer
+}
+.nav-toggle:hover{background:var(--brand-2)}
+
+/* 首屏 */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% 10%,rgba(224,139,60,.38),transparent 60%),
+    radial-gradient(700px 420px at 6% 90%,rgba(31,95,122,.7),transparent 62%),
+    linear-gradient(140deg,#12293c 0%,#16324a 46%,#1f5f7a 100%);
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.4rem 0 3rem}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.35;margin:.2rem 0 .9rem;font-weight:800}
+.hero h1 span{color:var(--accent-2)}
+.hero p.lead{font-size:1.02rem;color:#dbe7f0;margin:0 0 1.4rem;max-width:40em}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .75rem;border-radius:999px;color:#fff
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.3rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#cf7325);color:#fff;box-shadow:0 8px 20px rgba(224,139,60,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,139,60,.42);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}
+.hero-stats div{font-size:.82rem;color:#c9dae6}
+.hero-stats b{display:block;font-size:1.32rem;color:#fff;line-height:1.3}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;
+  padding:1.2rem 1.35rem;box-shadow:0 18px 46px rgba(8,22,34,.34)
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:var(--brand)}
+.field{margin-bottom:.75rem}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin-bottom:.3rem}
+.field input,.field select{
+  width:100%;padding:.62rem .8rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;font-family:inherit;color:var(--ink);background:#fbfdff
+}
+.field input:focus,.field select:focus{border-color:var(--brand-2);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(31,95,122,.14)}
+.hint{font-size:.76rem;color:#6a8296;margin:.35rem 0 0}
+.form-msg{font-size:.84rem;font-weight:700;min-height:1.3em;margin-top:.4rem;color:var(--ok)}
+.form-msg.err{color:#b3402f}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+section:nth-of-type(even){background:#eef5fa}
+.sec-head{max-width:58rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.28rem,2.2vw,1.72rem);margin:0 0 .5rem;color:var(--brand);font-weight:800}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:.35rem}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.15rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:0 2px 10px rgba(22,50,74,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd3e2}
+.card h3{font-size:1.02rem;margin:.15rem 0 .45rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.9rem}
+.card .ic{
+  width:2.4rem;height:2.4rem;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e5f0f7,#cfe3f0);color:var(--brand);font-weight:800;margin-bottom:.55rem
+}
+.tagline{font-size:.76rem;color:var(--accent);font-weight:800;letter-spacing:1px}
+
+/* 图片内容块 */
+.media-block{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+}
+.media-block img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.media-block h3{color:var(--brand);font-size:1.2rem;margin:.4rem 0 .6rem}
+.media-block p{color:var(--ink-2);margin:0 0 .8rem}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.checks li{padding-left:1.6rem;position:relative;font-size:.93rem;color:var(--ink-2)}
+.checks li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800
+}
+
+/* 筛选区 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;
+  font-size:.86rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.18s
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{
+  margin-left:auto;position:relative;min-width:min(100%,16rem)
+}
+.search input{
+  width:100%;padding:.5rem .9rem .5rem 2.1rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.88rem;font-family:inherit;background:#fff
+}
+.search input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(31,95,122,.14)}
+.search::before{content:"🔍";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);font-size:.82rem;opacity:.65}
+.no-result{display:none;text-align:center;color:var(--ink-2);padding:1.6rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--brand);cursor:pointer;display:flex;gap:.8rem;align-items:center;justify-content:space-between;font-family:inherit
+}
+.faq-q:hover{background:#f3f9fd}
+.faq-q .plus{flex:0 0 auto;width:1.4rem;height:1.4rem;border-radius:50%;background:#e3eef6;color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .2s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.92rem}
+.faq-item.open .faq-a{display:block}
+
+/* 互动条 */
+.react-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;background:#f3f8fc;border:1px solid var(--line);
+  color:var(--ink-2);border-radius:999px;padding:.38rem .85rem;font-size:.82rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.18s
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);background:#e8f2f9}
+.act.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.act.on .n{color:#fff}
+.act .n{font-variant-numeric:tabular-nums}
+
+/* 动态/文章列表 */
+.news-list{display:grid;gap:1rem}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  display:grid;grid-template-columns:6.5rem 1fr;gap:1.1rem;align-items:start;transition:.2s
+}
+.news:hover{box-shadow:var(--shadow);border-color:#bcd3e2}
+.news time{
+  font-size:.78rem;font-weight:800;color:var(--brand);background:#e9f2f8;border-radius:9px;
+  padding:.5rem .4rem;text-align:center;line-height:1.4
+}
+.news h3{font-size:1rem;margin:.1rem 0 .35rem;color:var(--brand)}
+.news p{margin:0;font-size:.89rem;color:var(--ink-2)}
+
+/* 步骤 */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-.7rem;left:1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem
+}
+.step h3{margin:.5rem 0 .35rem;font-size:.98rem;color:var(--brand)}
+.step p{margin:0;font-size:.87rem;color:var(--ink-2)}
+
+/* 字流 */
+.faqs-cta{
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));
+  color:#fff;border-radius:18px;padding:2rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between
+}
+.faqs-cta h2{margin:0 0 .35rem;font-size:1.25rem}
+.faqs-cta p{margin:0;color:#d6e5f0;font-size:.92rem}
+
+/* 页脚 */
+footer.site{background:#101f2b;color:#b7c9d6;padding:2.6rem 0 1.4rem;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:1.6rem}
+footer.site h3{color:#fff;font-size:.96rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem}
+footer.site a{color:#a9c0cf}
+footer.site a:hover{color:var(--accent-2)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8298a7}
+
+/* 浮动 */
+#toTop{
+  position:fixed;right:1rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;display:none;
+  box-shadow:0 8px 22px rgba(22,50,74,.35);z-index:70
+}
+#toTop.show{display:block}
+#toTop:hover{background:var(--brand-2)}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#12293c;color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.86rem;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:0 10px 26px rgba(0,0,0,.3)
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 弹层 */
+.modal{
+  position:fixed;inset:0;background:rgba(12,26,38,.62);display:none;place-items:center;padding:1rem;z-index:100
+}
+.modal.show{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:34rem;width:100%;padding:1.5rem;box-shadow:0 22px 60px rgba(0,0,0,.35);
+  max-height:86vh;overflow:auto
+}
+.modal-box h3{margin:0 0 .6rem;color:var(--brand)}
+.modal-box p{color:var(--ink-2);font-size:.92rem;margin:0 0 .8rem}
+.modal-box .close{float:right;background:#eef4f9;border:0;border-radius:8px;width:2rem;height:2rem;cursor:pointer;color:var(--brand);font-weight:800}
+.modal-box .close:hover{background:#dbe9f3}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  html{font-size:15px}
+  .nav-toggle{display:inline-block}
+  nav.main{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(22,50,74,.12);padding:.6rem .8rem
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.7rem .8rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .media-block{grid-template-columns:1fr}
+  .media-block img{order:-1}
+  .search{margin-left:0;width:100%}
+  .news{grid-template-columns:1fr}
+  .news time{text-align:left;display:inline-block;width:auto;padding:.3rem .7rem}
+  .steps{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .faqs-cta{padding:1.5rem}
+}
+@media (max-width:520px){
+  .g4{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .logo{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>17c起草网登录专属通道 · 账号安全与文档协作指引</span>
+    <span><strong>服务公告</strong>：登录页已升级双因子验证，建议开启短信提醒</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#home" aria-label="17c起草网登录 首页">
+      <span class="dot" aria-hidden="true"></span>17c起草网登录
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#home" aria-current="true">首页</a></li>
+        <li><a href="#guide">登录指南</a></li>
+        <li><a href="#features">功能场景</a></li>
+        <li><a href="#security">安全保障</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#news">资讯动态</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">官方登录入口 · 2026 版</span>
+      <h1>17c起草网登录：一站式文档<span>起草</span>与协作平台入口</h1>
+      <p class="lead">
+        17c起草网登录为团队与个人提供统一的身份识别与文档起草工作台。通过本页可以快速了解登录入口的访问方式、
+        账号安全设置、权限管理细节以及在多终端之间同步草稿的操作要点，减少反复试错带来的时间消耗。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#guide">查看登录指南</a>
+        <a class="btn btn-ghost" href="#faq">解决登录问题</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4 类账号</b>个人 / 团队 / 企业 / 访客</div>
+        <div><b>3 重验证</b>密码 / 短信 / 设备指纹</div>
+        <div><b>秒级同步</b>草稿与修订自动保存</div>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-labelledby="quickLoginTitle">
+      <h2 id="quickLoginTitle">登录操作自检</h2>
+      <form id="checkForm" novalidate>
+        <div class="field">
+          <label for="account">账号类型</label>
+          <select id="account" name="account">
+            <option value="personal">个人账号</option>
+            <option value="team">团队协作账号</option>
+            <option value="enterprise">企业统一账号</option>
+            <option value="guest">访客体验账号</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="device">当前登录设备</label>
+          <select id="device" name="device">
+            <option value="pc">桌面浏览器</option>
+            <option value="mobile">手机浏览器</option>
+            <option value="pad">平板设备</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="verify">验证方式</label>
+          <select id="verify" name="verify">
+            <option value="sms">短信验证码</option>
+            <option value="password">密码 + 短信双重</option>
+            <option value="sso">企业单点登录</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">生成自检建议</button>
+        <p class="form-msg" id="checkMsg" role="status" aria-live="polite"></p>
+        <p class="hint">本自检仅提供流程提示，不会收集或上传任何账号信息。</p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Login Guide</span>
+      <h2>17c起草网登录入口的四步标准流程</h2>
+      <p>规范的登录动作能显著降低账号被误判为异常的风险。以下流程覆盖入口选择、身份校验、设备确认与草稿恢复，适合首次使用和更换设备后参考。</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <h3>确认官方入口</h3>
+        <p>从本站导航或收藏夹进入登录页，核对地址与证书信息，避免进入仿冒页面。入口地址变化通常会在站内公告同步。</p>
+      </article>
+      <article class="step">
+        <h3>填写身份凭证</h3>
+        <p>按账号类型输入手机号或邮箱，配合密码或验证码完成 17c起草网登录 的身份识别，注意区分个人与团队空间。</p>
+      </article>
+      <article class="step">
+        <h3>完成设备确认</h3>
+        <p>新设备首次登录需要短信或邮箱二次确认，确认后设备被标记为可信，后续同一设备可直接进入工作台。</p>
+      </article>
+      <article class="step">
+        <h3>恢复起草草稿</h3>
+        <p>进入后系统会自动拉取最近编辑的草稿并展示修订记录，可先核对版本再继续起草，避免覆盖他人修改。</p>
+      </article>
+    </div>
+
+    <div class="media-block" style="margin-top:2.2rem">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70"
+           alt="用户在笔记本电脑上完成17c起草网登录并进入文档起草工作台的场景" loading="lazy" width="900" height="600">
+      <div>
+        <span class="tagline">多端一致</span>
+        <h3>登录后同步起草进度，跨设备无缝续写</h3>
+        <p>
+          在手机端完成 17c起草网登录 后，草稿箱会自动比对云端版本号，冲突段落会被标记并以差异视图呈现。
+          团队成员在桌面端提交的修订会即时出现在手机的待确认列表中，确认后合并为同一份正式稿。
+        </p>
+        <ul class="checks">
+          <li>登录态保持 7 天，可在安全设置中主动退出全部设备</li>
+          <li>草稿每 30 秒自动保存一次，断网时本地暂存并在恢复后合并</li>
+          <li>企业账号支持单点登录，无需重复输入企业密码</li>
+          <li>访客账号仅保留 24 小时草稿，到期自动清理</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Scenarios</span>
+      <h2>登录之后能做什么：起草场景与协作能力</h2>
+      <p>17c起草网登录不只是身份校验，更是进入起草工作台的关键一步。不同角色登录后看到的模块与权限各不相同，可点击下方标签筛选查看对应说明。</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="chip" data-filter="all" aria-pressed="true">全部场景</button>
+      <button class="chip" data-filter="write" aria-pressed="false">起草撰写</button>
+      <button class="chip" data-filter="team" aria-pressed="false">团队协作</button>
+      <button class="chip" data-filter="admin" aria-pressed="false">企业管控</button>
+      <label class="search">
+        <input type="search" id="sceneSearch" placeholder="搜索场景，如「模板」「审批」" aria-label="搜索起草场景">
+      </label>
+    </div>
+
+    <div class="grid g3" id="sceneGrid">
+      <article class="card" data-cat="write">
+        <span class="ic" aria-hidden="true">稿</span>
+        <h3>结构化草稿撰写</h3>
+        <p>登录后进入编辑器，按段落、标题、引用与批注分层组织内容，支持套用公文、合同与方案三类起草模板。</p>
+      </article>
+      <article class="card" data-cat="write">
+        <span class="ic" aria-hidden="true">版</span>
+        <h3>版本差异对比</h3>
+        <p>同一份草稿的多次修订会被记录为版本链，任意两个版本可并排比对，新增与删除内容以颜色区分。</p>
+      </article>
+      <article class="card" data-cat="team">
+        <span class="ic" aria-hidden="true">协</span>
+        <h3>多人协同起草</h3>
+        <p>登录后邀请成员加入文档空间，按章节分配撰写任务，评论与建议会聚合在统一的待办面板中。</p>
+      </article>
+      <article class="card" data-cat="team">
+        <span class="ic" aria-hidden="true">审</span>
+        <h3>审批与流转</h3>
+        <p>草稿定稿后可发起审批流，指定审阅人按顺序确认，审批记录与登录账号绑定，全程可追溯。</p>
+      </article>
+      <article class="card" data-cat="admin">
+        <span class="ic" aria-hidden="true">管</span>
+        <h3>成员与角色管理</h3>
+        <p>企业管理员登录后可分配管理员、编辑者、审阅者与只读四类角色，权限变更即时生效并留痕。</p>
+      </article>
+      <article class="card" data-cat="admin">
+        <span class="ic" aria-hidden="true">安</span>
+        <h3>登录行为审计</h3>
+        <p>后台记录每次 17c起草网登录 的时间、设备与地理位置，异常登录会触发提醒并支持一键冻结。</p>
+      </article>
+    </div>
+    <p class="no-result" id="noResult">未找到匹配的场景，请尝试更换关键词，例如「模板」「审批」「审计」。</p>
+
+    <div class="react-bar" style="margin-top:1.4rem">
+      <button class="act" id="likeBtn" aria-pressed="false">👍 有用 <span class="n" id="likeNum">128</span></button>
+      <button class="act" id="favBtn" aria-pressed="false">★ 收藏本页</button>
+      <button class="act" id="copyBtn">🔗 复制本页链接</button>
+      <button class="act" id="shareBtn">↗ 分享给同事</button>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Security</span>
+      <h2>账号安全与登录风险提示</h2>
+      <p>起草内容往往涉及内部资料，登录环节的安全性直接决定文档的保密程度。以下建议适用于所有通过 17c起草网登录 进入工作台的账号。</p>
+    </div>
+
+    <div class="grid g2">
+      <article class="card">
+        <span class="tagline">建议一</span>
+        <h3>为起草账号单独设置密码</h3>
+        <p>避免与其他平台的密码重复。建议采用「短语 + 数字 + 符号」的组合方式，长度不低于 12 位，并每 90 天更换一次。密码只在官方登录页输入，任何要求通过聊天工具提供密码的行为都应拒绝。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">建议二</span>
+        <h3>开启双因子验证</h3>
+        <p>登录后进入安全设置开启短信或邮箱验证。开启后即便密码泄露，陌生设备仍无法完成 17c起草网登录，系统会同时向绑定手机推送一条新设备提醒。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">建议三</span>
+        <h3>定期检查可信设备列表</h3>
+        <p>在设备管理中查看已登录终端，对长期未使用的设备执行移除操作。公共电脑完成起草后务必点击退出，不要仅关闭浏览器标签页。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">建议四</span>
+        <h3>识别异常登录提示</h3>
+        <p>若收到未发起过的登录提醒，应立即修改密码并冻结账号。系统会在异地高频尝试时自动限流，并在登录页给出明确的风险提示说明。</p>
+      </article>
+    </div>
+
+    <div class="media-block" style="margin-top:2.2rem">
+      <div>
+        <span class="tagline">企业管控</span>
+        <h3>企业统一身份与单点登录</h3>
+        <p>
+          企业管理员可将 17c起草网登录 接入现有的身份系统，成员使用企业账号一次认证即可进入起草空间，
+          离职员工的登录权限会在人事状态变更后自动回收，无需人工逐个清理。
+        </p>
+        <ul class="checks">
+          <li>支持按部门划分文档空间，跨部门共享需审批</li>
+          <li>水印与导出限制可按空间单独配置</li>
+          <li>登录日志导出为表格，便于内部合规核查</li>
+          <li>管理员操作二次确认，关键动作不可静默执行</li>
+        </ul>
+        <div class="react-bar">
+          <button class="act" id="authorBtn">👤 查看安全顾问信息</button>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=70"
+           alt="安全人员检查17c起草网登录账号的多因子验证与设备可信列表" loading="lazy" width="900" height="600">
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>17c起草网登录常见问题解答</h2>
+      <p>以下问题来自近三个月的用户反馈汇总，覆盖验证码收不到、反复跳转登录页、草稿未同步等高频场景。</p>
+    </div>
+
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">登录验证码迟迟收不到怎么办？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">先确认手机号是否与账号一致，检查短信拦截设置与信号状态。若 60 秒内未收到，可点击重新发送；连续三次失败会触发短时限流，等待 5 分钟后再次尝试即可恢复。邮箱验证码请关注垃圾邮件目录。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">输入正确密码却提示登录失败？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">常见原因包括大小写锁定、输入法全角字符以及账号被锁定。请先在记事本中确认密码字符正确，再粘贴到登录框；若仍失败，可选择「忘记密码」重置，或联系管理员解锁。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么登录后提示需要再次验证？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">当系统检测到新设备、新浏览器、异地网络或隐私模式窗口时，会要求二次验证。这是账号保护机制的正常行为，完成一次验证后该设备会被记为可信，7 天内无需重复验证。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">手机端登录后草稿没有显示出来？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">请先确认登录的是同一个团队空间。若账号下有多个空间，登录后需要在顶部切换。另外，离线状态下产生的草稿会在网络恢复后自动上传，可下拉刷新草稿箱以触发同步。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">企业单点登录入口在哪里？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">企业账号的登录页会显示所属企业名称与单点登录按钮。若未显示，说明当前域名未完成身份系统对接，请联系企业管理员在后台登记域名并开启 SSO 开关。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">公共电脑登录后如何安全退出？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">点击页面右上角头像选择「退出登录」，并在安全设置中移除该设备。退出后建议关闭浏览器并清理缓存，下次使用他人设备时不要勾选「记住此设备」。</div>
+      </div>
+    </div>
+
+    <div class="faqs-cta" style="margin-top:2rem">
+      <div>
+        <h2>仍有登录疑问？提交问题给支持团队</h2>
+        <p>描述你的账号类型、出现问题的步骤与浏览器版本，我们会在工作日内给出排查建议。</p>
+      </div>
+      <button class="btn btn-primary" id="reportBtn">提交问题反馈</button>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Updates</span>
+      <h2>17c起草网登录入口更新日志</h2>
+      <p>登录通道与安全策略会随版本迭代持续优化，以下记录帮助用户及时了解最新变化。</p>
+    </div>
+
+    <div class="news-list">
+      <article class="news">
+        <time datetime="2026-12-03">2026-12-03</time>
+        <div>
+          <h3>登录页新增设备指纹校验</h3>
+          <p>本次更新后，同一账号在新设备完成 17c起草网登录 时，会额外比对浏览器指纹信息，减少验证码被拦截转运的风险，已验证设备可自动跳过该步骤。</p>
+        </div>
+      </article>
+      <article class="news">
+        <time datetime="2026-11-20">2026-11-20</time>
+        <div>
+          <h3>验证码短信通道升级完成</h3>
+          <p>切换至双通道发送后，短信到达速度平均提升约 40%。单日发送上限调整为 10 条，超出后需通过邮箱验证或联系管理员处理。</p>
+        </div>
+      </article>
+      <article class="news">
+        <time datetime="2026-11-08">2026-11-08</time>
+        <div>
+          <h3>企业单点登录支持自定义门户</h3>
+          <p>企业管理员可在后台配置登录门户样式与提示语，成员点击门户入口即可完成认证，无需手动输入 17c起草网登录 地址。</p>
+        </div>
+      </article>
+      <article class="news">
+        <time datetime="2026-10-27">2026-10-27</time>
+        <div>
+          <h3>草稿恢复时间窗延长至 30 天</h3>
+          <p>误删除的草稿与历史版本现在保留 30 天，可在回收站中按时间筛选并恢复，恢复后的内容会重新进入版本链并与登录账号关联。</p>
+        </div>
+      </article>
+      <article class="news">
+        <time datetime="2026-10-12">2026-10-12</time>
+        <div>
+          <h3>登录态时长策略优化</h3>
+          <p>可选择「保持 7 天」或「关闭浏览器即退出」两种模式。涉及高度敏感文档的空间默认采用后者，管理员可在空间中统一指定。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>17c起草网登录</h3>
+        <p>专注文档起草与协作的在线工作台，为个人与团队提供清晰的登录入口、稳定的同步能力以及可追溯的权限管理。</p>
+        <p style="margin-top:.6rem">内容仅供流程说明与操作参考。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#home">首页概览</a></li>
+          <li><a href="#guide">登录指南</a></li>
+          <li><a href="#features">功能场景</a></li>
+          <li><a href="#security">安全保障</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">更新日志</a></li>
+          <li><a href="#security">设备管理</a></li>
+          <li><a href="#guide">草稿恢复</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持与反馈</h3>
+        <ul>
+          <li>账号类型：个人 / 团队 / 企业 / 访客</li>
+          <li>问题反馈：通过页面内反馈入口提交</li>
+          <li>服务时间：工作日 09:00 - 18:00</li>
+          <li>安全提醒：不向任何人透露验证码</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 17c起草网登录 · 文档起草协作平台</span>
+      <span>页面更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal-box">
+    <button class="close" data-close aria-label="关闭">×</button>
+    <h3 id="authorTitle">安全顾问信息</h3>
+    <p><strong>陈屿</strong>，17c起草网安全与身份认证方向顾问，负责登录策略评估、设备可信管理与异常登录响应流程设计。</p>
+    <p>主要工作内容包括：制定多因子验证落地方案、梳理企业单点登录对接清单、汇总账号风险事件并给出处理建议。</p>
+    <p>如需就登录异常、权限分配或审计日志问题进一步沟通，可通过页面底部的反馈入口提交说明。</p>
+  </div>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <button class="close" data-close aria-label="关闭">×</button>
+    <h3 id="reportTitle">提交登录问题反馈</h3>
+    <p>请尽量描述以下信息，便于更快定位问题：账号类型、登录设备、出现的提示文字、问题发生时间。</p>
+    <div class="field">
+      <label for="rType">问题类型</label>
+      <select id="rType">
+        <option>验证码收不到</option>
+        <option>密码正确但提示失败</option>
+        <option>反复跳转登录页</option>
+        <option>草稿未同步</option>
+        <option>设备管理异常</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rText">补充说明</label>
+      <textarea id="rText" rows="3" style="width:100%;padding:.62rem .8rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.92rem" placeholder="例如：手机浏览器登录后提示需要二次验证"></textarea>
+    </div>
+    <button class="btn btn-primary" id="reportSubmit">提交反馈</button>
+    <p class="hint">提交后系统会在页面内给出回执编号，不会收集密码等敏感信息。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "name":"17c起草网登录",
+      "url":"https://example.com/",
+      "description":"17c起草网登录官方页面，提供登录入口、账号安全指引、文档起草协作说明与常见登录问题解答。",
+      "inLanguage":"zh-CN",
+      "dateModified":"2026-12-03"
+    },
+    {
+      "@type":"Organization",
+      "name":"17c起草网登录",
+      "url":"https://example.com/",
+      "description":"面向个人与团队的文档起草协作平台，提供统一身份识别与草稿同步能力。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"登录验证码迟迟收不到怎么办？",
+          "acceptedAnswer":{"@type":"Answer","text":"先确认手机号是否与账号一致，检查短信拦截与信号状态；60 秒内未收到可重新发送，连续三次失败需等待 5 分钟后重试。"}
+        },
+        {
+          "@type":"Question",
+          "name":"输入正确密码却提示登录失败？",
+          "acceptedAnswer":{"@type":"Answer","text":"常见原因是大小写锁定、全角字符输入或账号被锁定，可先确认字符正确，必要时通过忘记密码重置或联系管理员解锁。"}
+        },
+        {
+          "@type":"Question",
+          "name":"为什么登录后提示需要再次验证？",
+          "acceptedAnswer":{"@type":"Answer","text":"系统检测到新设备、新浏览器或异地网络时会要求二次验证，验证通过后设备在 7 天内视为可信。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastTimer;
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='☰ 菜单';
+      }
+      mainNav.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* 自检表单 */
+  var checkForm=document.getElementById('checkForm');
+  var checkMsg=document.getElementById('checkMsg');
+  checkForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var acc=document.getElementById('account').value;
+    var dev=document.getElementById('device').value;
+    var ver=document.getElementById('verify').value;
+    var accText={personal:'个人账号',team:'团队协作账号',enterprise:'企业统一账号',guest:'访客体验账号'}[acc];
+    var devText={pc:'桌面浏览器',mobile:'手机浏览器',pad:'平板设备'}[dev];
+    var verText={sms:'短信验证码',password:'密码加短信双重验证',sso:'企业单点登录'}[ver];
+    if(acc==='guest'&&ver==='sso'){
+      checkMsg.className='form-msg err';
+      checkMsg.textContent='访客账号不支持企业单点登录，请改用短信验证码。';
+      return;
+    }
+    if(dev==='mobile'&&ver==='sso'){
+      checkMsg.className='form-msg';
+      checkMsg.textContent=accText+'在'+devText+'上建议先用短信验证码完成登录，再跳转至'+verText+'入口。';
+      return;
+    }
+    checkMsg.className='form-msg';
+    checkMsg.textContent=accText+'在'+devText+'上使用'+verText+'是推荐组合，可顺利完成 17c起草网登录。';
+  });
+
+  /* 场景筛选与搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#sceneGrid .card');
+  var noResult=document.getElementById('noResult');
+  var sceneSearch=document.getElementById('sceneSearch');
+  var activeFilter='all';
+  function applyFilter(){
+    var kw=(sceneSearch.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var catOk=(activeFilter==='all')||(c.dataset.cat===activeFilter);
+      var kwOk=(!kw)||c.textContent.toLowerCase().indexOf(kw)>-1;
+      var ok=catOk&&kwOk;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    noResult.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      activeFilter=ch.dataset.filter;
+      applyFilter();
+      toast('已筛选：'+ch.textContent);
+    });
+  });
+  sceneSearch.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false,baseLikes=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeNum.textContent=liked?baseLikes+1:baseLikes;
+    toast(liked?'感谢反馈，已记录你的「有用」','已取消「有用」标记');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('on',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.innerHTML=faved?'★ 已收藏本页':'★ 收藏本页';
+    toast(faved?'已收藏本页，可在收藏夹中查看':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('链接已复制到剪贴板');}catch(err){toast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var text='17c起草网登录入口与安全指引';
+    if(navigator.share){
+      navigator.share({title:'17c起草网登录',text:text,url:location.href}).catch(function(){
+        toast('已生成分享提示，可手动发送给同事');
+      });
+    }else{
+      toast('分享提示：复制本页链接发送给同事即可');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 模态框 */
+  var authorModal=document.getElementById('authorModal');
+  var reportModal=document.getElementById('reportModal');
+  function openModal(m){m.classList.add('show');document.body.style.overflow='hidden';}
+  function closeModal(m){m.classList.remove('show');document.body.style.overflow='';}
+  document.getElementById('authorBtn').addEventListener('click',function(){openModal(authorModal);});
+  document.getElementById('reportBtn').addEventListener('click',function(){openModal(reportModal);});
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click',function(){closeModal(b.closest('.modal'));});
+  });
+  [authorModal,reportModal].forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m)closeModal(m);});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal.show').forEach(function(m){closeModal(m);});
+    }
+  });
+
+  /* 反馈提交 */
+  document.getElementById('reportSubmit').addEventListener('click',function(){
+    var type=document.getElementById('rType').value;
+    var txt=document.getElementById('rText').value.trim();
+    if(txt.length<5){
+      toast('请补充至少 5 个字的问题说明');
+      return;
+    }
+    var id='FK'+Date.now().toString().slice(-6);
+    closeModal(reportModal);
+    document.getElementById('rText').value='';
+    toast('反馈已提交（'+type+'），回执编号 '+id);
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
